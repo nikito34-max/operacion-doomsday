@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Operación Doomsday | Niko & Vicky</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{
+      --bg1:#08090d;
+      --bg2:#171117;
+      --panel:#120f14ea;
+      --line:#6d2c37;
+      --red:#da294a;
+      --red2:#ff5b77;
+      --ink:#f8eef1;
+      --soft:#d8c4ca;
+      --gold:#ffd7a6;
+    }
+    body{
+      margin:0;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 50% 0%, #5a1522 0%, transparent 30%),
+        radial-gradient(circle at 0% 100%, #34121a 0%, transparent 28%),
+        linear-gradient(180deg, var(--bg2), var(--bg1) 58%);
+      color:var(--ink);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:repeating-linear-gradient(to bottom, transparent 0 5px, rgba(255,255,255,.025) 5px 6px);
+      opacity:.18;
+      mix-blend-mode:screen;
+    }
+    main{
+      width:min(100%,470px);
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:26px;
+      box-shadow:0 25px 100px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+      padding:30px 24px 26px;
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+      backdrop-filter: blur(10px);
+    }
+    main::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:4px;
+      background:linear-gradient(90deg, transparent, var(--red2), transparent);
+    }
+    .corner{
+      position:absolute;
+      width:76px;
+      height:76px;
+      border:1px solid rgba(255,255,255,.05);
+      border-radius:18px;
+      transform:rotate(45deg);
+      opacity:.18;
+    }
+    .c1{top:-34px;right:-26px}
+    .c2{bottom:-36px;left:-26px}
+    .tag{
+      color:#ff95a5;
+      font-size:11px;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+    .status{
+      display:inline-block;
+      margin-bottom:12px;
+      padding:7px 12px;
+      border-radius:999px;
+      border:1px solid #5b2e36;
+      color:#ffd5dc;
+      background:#24161b;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-weight:700;
+    }
+    .mark{
+      display:block;
+      font-size:66px;
+      margin:10px auto 18px;
+      filter:drop-shadow(0 0 18px rgba(255,91,119,.28));
+      animation:pulse 2.2s ease-in-out infinite;
+    }
+    h1{
+      font-size:clamp(31px,8.8vw,48px);
+      line-height:1.02;
+      letter-spacing:-.05em;
+      margin:0 0 16px;
+    }
+    p{
+      margin:0 0 18px;
+      color:var(--soft);
+      line-height:1.62;
+      font-size:15px;
+    }
+    .quote{
+      margin:18px 0 20px;
+      padding:14px 14px;
+      border:1px solid #56313a;
+      border-radius:16px;
+      background:rgba(255,255,255,.03);
+      color:#fbe8ec;
+      font-style:italic;
+    }
+    .details{
+      margin:18px 0 24px;
+      padding:16px 14px;
+      border-block:1px solid #5c303b;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      font-size:14px;
+      line-height:1.88;
+      color:#f8e4e9;
+    }
+    .label{color:#ff9caf;font-weight:700}
+    button{
+      width:100%;
+      border:0;
+      border-radius:14px;
+      padding:15px 18px;
+      font:inherit;
+      font-weight:800;
+      cursor:pointer;
+      color:white;
+      background:linear-gradient(180deg, var(--red2), var(--red));
+      box-shadow:0 10px 28px rgba(218,41,74,.28);
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    button:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(218,41,74,.34)}
+    button:active{transform:translateY(0)}
+    button.secondary{
+      margin-top:10px;
+      background:transparent;
+      color:#ffe2e8;
+      border:1px solid #5f303a;
+      box-shadow:none;
+    }
+    button.secondary:hover{box-shadow:none}
+    button:focus-visible{outline:3px solid white;outline-offset:4px}
+    .fine{
+      margin-top:18px;
+      color:#bda5ab;
+      font-size:11px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .scene[hidden]{display:none}
+    .scene:not([hidden]){animation:show .55s ease both}
+    .yes{
+      color:var(--gold);
+      font-weight:800;
+      font-size:17px;
+      margin-top:2px;
+    }
+    .spark{
+      position:fixed;
+      top:-30px;
+      pointer-events:none;
+      animation:fall 3s linear forwards;
+      z-index:8;
+      text-shadow:0 0 14px rgba(255,255,255,.35);
+    }
+    @keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{50%{transform:scale(1.08)}}
+    @keyframes fall{to{transform:translate(var(--drift),115vh) rotate(360deg);opacity:0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark{display:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <span class="corner c1" aria-hidden="true"></span>
+    <span class="corner c2" aria-hidden="true"></span>
+
+    <section id="s0" class="scene">
+      <div class="tag">Archivo ultra confidencial · operación 016</div>
+      <div class="status">Nivel de amenaza: enamoramiento crítico</div>
+      <span class="mark" aria-hidden="true">💥</span>
+      <h1>Operación<br>Doomsday.</h1>
+      <p>
+        Atención, <strong>Vicky</strong>. Se ha detectado una misión de altísimo nivel:
+        sobrevivir al estreno de <strong>Doomsday</strong>... al lado de <strong>Niko</strong>.
+      </p>
+      <div class="quote">Sí, esto es una invitación. No, no puedes hacer como que no viste nada. 😌</div>
+      <button onclick="go(1,true)">Abrir misión secreta</button>
+      <button class="secondary" onclick="go(1,false)">Continuar sin audio</button>
+      <div class="fine">Acceso autorizado solo para Vicky, la favorita de Niko</div>
+    </section>
+
+    <section id="s1" class="scene" hidden>
+      <div class="tag">Briefing sentimental</div>
+      <span class="mark" aria-hidden="true">🖤❤️</span>
+      <h1>Niko tiene<br>algo que decirte.</h1>
+      <p id="message">
+        Hola, Vicky. Reporte especial del mercenario más encantador del multiverso... bueno, casi.
+        Niko quiere invitarte este miércoles dieciséis, a las cinco de la tarde, a ver Doomsday.
+        Habrá cine, risas, mirada bonita de tu parte y probablemente él actuando nervioso pero feliz.
+        En resumen: el mundo puede acabarse después, porque primero quiere compartir esa tarde contigo.
+      </p>
+      <button onclick="go(2)">Ver la invitación</button>
+      <button class="secondary" onclick="speak()">🔊 Escuchar otra vez</button>
+    </section>
+
+    <section id="s2" class="scene" hidden>
+      <div class="tag">Invitación oficial</div>
+      <span class="mark" aria-hidden="true">🎬</span>
+      <h1>Vicky,<br>¿aceptas esta cita?</h1>
+      <p>
+        Una misión cinematográfica, apocalíptica y bastante bonita.<br>
+        Con una condición no negociable: que vengas tú, porque contigo todo se siente mejor.
+      </p>
+      <div class="details">
+        <span class="label">👤 Agente invitador:</span> Niko<br>
+        <span class="label">💌 Agente favorita:</span> Vicky<br>
+        <span class="label">📅 Fecha:</span> Miércoles 16 de diciembre<br>
+        <span class="label">🕔 Hora:</span> 5:00 p. m.<br>
+        <span class="label">🎥 Misión:</span> Ver <strong>Doomsday</strong><br>
+        <span class="label">🖤 Dress code:</span> Ven bonita... aunque eso ya te sale natural
+      </div>
+      <div class="yes">"Prometo poner más atención en ti que en los trailers."</div>
+      <button onclick="go(3);celebrate()">Sí, acepto la misión 💖</button>
+      <button class="secondary" onclick="go(4)">Negociar versión alterna</button>
+    </section>
+
+    <section id="s3" class="scene" hidden>
+      <div class="tag">Resultado</div>
+      <span class="mark" aria-hidden="true">🥹</span>
+      <h1>¡Misión aceptada!</h1>
+      <p>
+        Excelente decisión, Vicky. El universo acaba de mejorar muchísimo.
+        <strong>Niko + Vicky + Doomsday + miércoles a las 5</strong> suena peligrosamente perfecto.
+      </p>
+      <div class="quote">Ahora sí: activado el protocolo de ilusión máxima. ✨</div>
+      <button class="secondary" onclick="go(0)">Volver al inicio</button>
+    </section>
+
+    <section id="s4" class="scene" hidden>
+      <div class="tag">Plan B estratégico</div>
+      <span class="mark" aria-hidden="true">🌙</span>
+      <h1>Se reprograma,<br>pero no se cancela.</h1>
+      <p>
+        Si el miércoles se complica, no pasa nada.
+        Lo importante es que Niko quiere compartir una tarde linda contigo,
+        así que esta misión sigue oficialmente en pie.
+      </p>
+      <button class="secondary" onclick="go(0)">Volver al inicio</button>
+    </section>
+  </main>
+
+  <script>
+    function preferredVoice(){
+      const es = speechSynthesis.getVoices().filter(v => /^es(?:-|$)/i.test(v.lang || ''));
+      return es.find(v => /^es-(EC|MX|US|CO|AR|CL|PE|419)$/i.test(v.lang) && /natural|neural|enhanced|premium/i.test(v.name))
+        || es.find(v => /^es-(EC|MX|US|CO|AR|CL|PE|419)$/i.test(v.lang))
+        || es.find(v => v.default) || es[0] || null;
+    }
+
+    function speak(){
+      if(!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const text = document.getElementById('message').textContent.replace(/\s+/g,' ').trim();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'es-MX';
+      u.rate = 1;
+      u.pitch = 1;
+      const v = preferredVoice();
+      if(v) { u.voice = v; u.lang = v.lang; }
+      speechSynthesis.speak(u);
+    }
+
+    function go(n,audio=false){
+      if('speechSynthesis' in window) speechSynthesis.cancel();
+      document.querySelectorAll('.scene').forEach((s,i)=> s.hidden = i !== n);
+      if(audio) speak();
+    }
+
+    function celebrate(){
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const pool = ['♥','♡','✦','✧','❤'];
+      for(let i=0;i<44;i++){
+        const e = document.createElement('span');
+        e.className = 'spark';
+        e.textContent = pool[i % pool.length];
+        e.style.left = Math.random()*100 + 'vw';
+        e.style.fontSize = (12 + Math.random()*22) + 'px';
+        e.style.color = ['#ff5577','#ffc4cf','#ffe1ab','#ff879d'][i % 4];
+        e.style.animationDelay = (Math.random()*.65) + 's';
+        e.style.setProperty('--drift', (Math.random()*180 - 90) + 'px');
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(), 3600);
+      }
+    }
+
+    if('speechSynthesis' in window){
+      speechSynthesis.onvoiceschanged = () => {};
+    }
+  </script>
+</body>
+</html>
